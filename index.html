@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Lover</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="shortcut icon" type="image/x-icon" href="./favicon.ico">
+
+    <style>
+        /* --- Step 1: Base Styles & Fonts --- */
+        @import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Quicksand", sans-serif;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: #fff;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* --- Utility Classes --- */
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary { border: 1px solid #fff; color: #fff; }
+        .btn-primary:hover { background: #e4b95b; border-color: #e4b95b; }
+        
+        .btn-secondary { background: #383848; color: #fff; }
+        .btn-secondary:hover { background: #e4b95b; }
+
+        .btn-third { background: #e4b95b; color: #fff; }
+        .btn-third:hover { background: #383848; }
+
+        .primary-text { color: #e4b95b; }
+
+        .title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .title h2 { font-size: 40px; margin-bottom: 20px; color: #383848; }
+        .title p { font-weight: 600; font-size: 14px; color: #9a9a9a; }
+
+        /* --- Step 2: Header Section --- */
+        header {
+            height: 100vh;
+            background: url("home_bg.jpeg") center center/cover no-repeat;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+
+        header::before {
+            content: "";
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0; left: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        header * { z-index: 10; }
+
+        #navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100px;
+            width: 100%;
+        }
+
+        #navbar img { width: 80px; margin-left: 100px; }
+
+        nav ul { display: flex; margin-right: 100px; }
+
+        nav ul li a { padding: 15px 20px; font-weight: 600; }
+
+        nav ul li a:hover { border-bottom: 2px solid #e4b95b; }
+
+        header .content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+            text-align: center;
+        }
+
+        header .content h1 { font-size: 40px; color: #fff; }
+        header .content p { color: #fff; margin: 20px 0 40px; }
+
+        /* --- Step 3: About Section --- */
+        #about { background: #f4f4f4; padding: 5rem 0; }
+        
+        .about-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .about-content p { margin-right: 7rem; margin-bottom: 1rem; color: #9a9a9a; font-weight: 500; }
+        
+        .about-content img { max-width: 450px; border-radius: 10px; }
+
+        /* --- Step 4: Offers Section --- */
+        #offers {
+            background: url("offer-background.jpg") center center/cover;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        #offers .title h2 { color: #fff; }
+
+        .offers-items {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .offers-items > div { background: rgba(56, 56, 72, 0.8); padding: 20px; border-radius: 10px; flex: 1; }
+
+        .offers-items img { width: 200px; margin-bottom: 15px; border-radius: 10px; }
+
+        .offers-items h3 { color: #fff; margin: 15px 0; }
+
+        .offers-items p { color: #fff; font-size: 14px; margin-bottom: 15px; }
+
+        /* --- Step 5: Menu Section --- */
+        #menu { background: #f4f2ed; padding: 5rem 0; text-align: center; }
+
+        .menu-items { display: flex; justify-content: center; align-items: flex-start; gap: 40px; }
+
+        .menu-item { display: flex; align-items: center; margin-bottom: 30px; text-align: left; }
+
+        .menu-item img { width: 80px; height: 80px; object-fit: cover; margin-right: 20px; border-radius: 50%; }
+
+        .menu-item h3 { color: #383848; border-bottom: 1px dashed #c2bdbd; padding-bottom: 10px; position: relative; width: 100%; }
+
+        .menu-item span { position: absolute; right: 0; top: 0; }
+
+        .menu-item p { margin-top: 10px; font-size: 14px; color: #9a9a9a; }
+
+        /* --- Step 6: Daytime Section --- */
+        #daytime {
+            background: url("./images/daytime_bg.jpeg") center center/cover fixed no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .daytime-items { display: flex; justify-content: space-evenly; align-items: center; }
+
+        .daytime-items h3 { font-size: 32px; margin: 20px 0 10px; }
+
+        /* --- Step 7: Gallery Section --- */
+        #gallery { padding: 5rem 0; background: #fff; }
+        
+        .img-gallery { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; }
+
+        .img-gallery img { width: 280px; height: 200px; object-fit: cover; border-radius: 15px; opacity: 0.8; transition: 0.3s; }
+
+        .img-gallery img:hover { opacity: 1; transform: scale(1.05); }
+
+        /* --- Step 8: Contact Section --- */
+        #contact { background: #f4f2ed; padding: 5rem 0; }
+
+        .contact-content { display: flex; justify-content: space-between; align-items: flex-start; }
+
+        .contact-info { width: 45%; }
+        
+        .contact-info div { margin-bottom: 30px; }
+
+        .contact-info i { color: #e4b95b; margin-right: 10px; }
+
+        .contact-info a i {
+            color: #fff; background: #383848; padding: 10px;
+            font-size: 18px; border-radius: 50%; margin-right: 10px;
+        }
+
+        form { width: 45%; }
+
+        form input, textarea {
+            display: block; width: 100%; padding: 15px; margin-bottom: 15px;
+            border: none; background: #e3e2dd; font-family: inherit;
+        }
+
+        /* --- Step 9: Footer --- */
+        footer { background: #383848; color: #fff; text-align: center; padding: 20px 0; }
+
+        /* --- Step 10: Responsive --- */
+        @media (max-width: 1000px) {
+            #navbar img, nav ul { margin: 0 20px; }
+            .about-content, .offers-items, .contact-content { flex-direction: column; text-align: center; }
+            .about-content p { margin-right: 0; }
+            .menu-items { flex-direction: column; }
+            .contact-info, form { width: 100%; }
+        }
+
+        @media (max-width: 600px) {
+            #navbar { flex-direction: column; height: auto; padding: 20px; }
+            .daytime-items { flex-direction: column; gap: 30px; }
+            .about-content img { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header id="home">
+        <div id="navbar">
+            <img src="Foodlovers_Logo.png" alt="Food Lover Logo">
+            <nav role="navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="content">
+            <h1>Welcome To <span class="primary-text">Food Lover</span> Restaurant</h1>
+            <p>Here you can find Most delicacies food in the world</p>
+            <a href="#contact" class="btn btn-primary">Book a Table</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="about">
+            <div class="container">
+                <div class="title">
+                    <h2>The Food Lover history</h2>
+                    <p>More than 25+ years of experience</p>
+                </div>
+                <div class="about-content">
+                    <div>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Consequuntur, quibusdam saepe natus numquam dolorum aliquam ducimus molestias tenetur?</p>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quaerat nesciunt aspernatur earum sequi consequatur.</p>
+                        <a href="#" class="btn btn-secondary">LEARN MORE</a>
+                    </div>
+                    <img src="./images/about_img.png" alt="Pizza">
+                </div>
+            </div>
+        </section>
+
+        <section id="offers">
+            <div class="container">
+                <div class="title">
+                    <h2>Our Special Offers</h2>
+                    <p>Tasty deals just for you</p>
+                </div>
+                <div class="offers-items">
+                    <div>
+                        <img src="png-clipart-pasta-pasta-thumbnail.png" alt="Offer 1">
+                        <h3>Quattro Pasta</h3>
+                        <p>Delicious pasta with four cheese sauce.</p>
+                        <p><del>$55.00</del> <span class="primary-text">$18.00</span></p>
+                    </div>
+                    <div>
+                        <img src="png-clipart-pasta-pasta-thumbnail.png" alt="Offer 2">
+                        <h3>Vegetarian Pasta</h3>
+                        <p>Fresh vegetables and organic sauce.</p>
+                        <p><del>$55.00</del> <span class="primary-text">$18.00</span></p>
+                    </div>
+                    <div>
+                        <img src="png-clipart-pasta-pasta-thumbnail.png" alt="Offer 3">
+                        <h3>Gluten-Free Pasta</h3>
+                        <p>Healthy choice without compromising taste.</p>
+                        <p><del>$55.00</del> <span class="primary-text">$18.00</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu">
+            <div class="container">
+                <div class="title">
+                    <h2>Our Special Menu</h2>
+                    <p>Order two and get third for free</p>
+                </div>
+                <div class="menu-items">
+                    <div class="menu-items-left">
+                        <div class="menu-item">
+                            <img src="food5.png" alt="Food">
+                            <div><h3>LASAL CHEESE <span class="primary-text">$18</span></h3><p>Lorem ipsum dolor sit amet.</p></div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="food5.png" alt="Food">
+                            <div><h3>JUMBO CRAB <span class="primary-text">$24</span></h3><p>Lorem ipsum dolor sit amet.</p></div>
+                        </div>
+                    </div>
+                    <div class="menu-items-right">
+                        <div class="menu-item">
+                            <img src="food5.png" alt="Food">
+                            <div><h3>KOFTA MEAT <span class="primary-text">$40</span></h3><p>Lorem ipsum dolor sit amet.</p></div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="food5.png" alt="Food">
+                            <div><h3>SPANISH PIES <span class="primary-text">$14</span></h3><p>Lorem ipsum dolor sit amet.</p></div>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-third">EXPLORE FULL MENU</a>
+            </div>
+        </section>
+
+        <section id="daytime">
+            <div class="container">
+                <div class="daytime-items">
+                    <div class="daytime-item"><img src="dessertIcon.png" alt="Icon"><h3>Breakfast</h3><p>8:00 am - 10:00 am</p></div>
+                    <div class="daytime-item"><img src="dinnerIcon.png" alt="Icon"><h3>Lunch</h3><p>4:00 pm - 7:00 pm</p></div>
+                    <div class="daytime-item"><img src="breckfastIcon.png" alt="Icon"><h3>Dinner</h3><p>9:00 pm - 1:00 am</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="container">
+                <div class="title"><h2>Our Food Gallery</h2></div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <div>
+                            <h3>ADDRESS</h3>
+                            <p><i class="fa-solid fa-location-dot"></i> Mansoura, Egypt</p>
+                            <p><i class="fa-solid fa-phone"></i> 123456789</p>
+                        </div>
+                        <div>
+                            <h3>FOLLOW US</h3>
+                            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <form action="#" method="POST">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <textarea rows="5" placeholder="Message"></textarea>
+                        <button type="submit" class="btn btn-third">SEND MESSAGE</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Copyright &copy; 2026 | Designed by <b>Student Name</b></p>
+    </footer>
+
+</body>
+</html>
